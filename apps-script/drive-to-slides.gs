@@ -199,7 +199,10 @@ function createTitleSlide_(presentation) {
     .setForegroundColor("#ffffff")
     .setBold(true)
     .setFontFamily("Arial");
-  titleText.getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  var titleParagraphs = titleText.getParagraphs();
+  for (var p = 0; p < titleParagraphs.length; p++) {
+    titleParagraphs[p].getRange().getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  }
 
   // Podnázev
   var subtitleBox = slide.insertTextBox(
@@ -214,7 +217,10 @@ function createTitleSlide_(presentation) {
     .setFontSize(14)
     .setForegroundColor("#b3e5fc")
     .setFontFamily("Arial");
-  subText.getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  var subParagraphs = subText.getParagraphs();
+  for (var p = 0; p < subParagraphs.length; p++) {
+    subParagraphs[p].getRange().getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  }
 }
 
 /**
@@ -313,7 +319,10 @@ function addImageSlide_(presentation, imageFile, title, poradi) {
     .setFontSize(8)
     .setForegroundColor("#9e9e9e")
     .setFontFamily("Arial");
-  footerText.getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.RIGHT);
+  var footerParagraphs = footerText.getParagraphs();
+  for (var p = 0; p < footerParagraphs.length; p++) {
+    footerParagraphs[p].getRange().getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.RIGHT);
+  }
 }
 
 /**
